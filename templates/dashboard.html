@@ -1,18 +1,77 @@
-<!DOCTYPE html>
-<html>
+{% extends 'base.html' %}
 
-<head>
-<title>Dashboard</title>
-</head>
+{% block title %}
+Dashboard
+{% endblock %}
 
-<body>
+{% block content %}
 
-<h1>Welcome</h1>
+<div class="row">
 
-<h2>{{ request.user.username }}</h2>
+    <div class="col-md-4">
 
-<a href="/logout/">Logout</a>
+        <div class="card shadow">
 
-</body>
+            <div class="card-header bg-dark text-white">
+                <h4>Users</h4>
+            </div>
 
-</html>
+            <div class="card-body">
+
+                {% for user in users %}
+
+                <div class="d-flex justify-content-between align-items-center mb-3">
+
+                    <div>
+
+                        <h5>{{ user.username }}</h5>
+
+                        <small class="text-success">
+                            Online
+                        </small>
+
+                    </div>
+
+                    <a href="#" class="btn btn-primary">
+                        Chat
+                    </a>
+
+                </div>
+
+                <hr>
+
+                {% empty %}
+
+                <p>No users found.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-8">
+
+        <div class="card shadow">
+
+            <div class="card-body text-center">
+
+                <h2>
+                    Welcome {{ request.user.username }}
+                </h2>
+
+                <p>
+                    Select a user to start chatting.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

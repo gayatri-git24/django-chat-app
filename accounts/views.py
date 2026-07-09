@@ -51,9 +51,23 @@ def login_user(request):
     return render(request, "login.html")
 
 
+'''@login_required
+def dashboard(request):
+    return render(request, "dashboard.html")'''
 @login_required
 def dashboard(request):
-    return render(request, "dashboard.html")
+    users = User.objects.exclude(username=request.user.username)
+
+    print("Logged in user:", request.user.username)
+    print("Users:", users)
+
+    return render(
+        request,
+        "dashboard.html",
+        {
+            "users": users
+        }
+    )
 
 
 def logout_user(request):
